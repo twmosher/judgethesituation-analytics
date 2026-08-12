@@ -1,0 +1,31 @@
+{
+  "name": "judgethesituation-analytics",
+  "version": "0.1.0",
+  "description": "Shared gameplay analytics SDK for Judge the Situation games",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts --clean",
+    "test": "node --test test/*.test.mjs",
+    "prepack": "npm run build && npm test"
+  },
+  "devDependencies": {
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.3"
+  },
+  "engines": { "node": ">=18" },
+  "overrides": { "esbuild": "^0.28.2" },
+  "sideEffects": false,
+  "publishConfig": { "access": "public" }
+}
